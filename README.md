@@ -18,7 +18,7 @@ Short answer: it only works with your own game windows and your own computer, it
 - **Looks at your screen** for the Cog Health overlay and for finding bobbers in Fishboxer. The pictures are looked at on your computer and thrown away. They are not saved or sent anywhere.
 - **Reads each game's own log file** (Multi Manager, Cog Overlay). The log shows the toon's name, whether the game lost its connection and why, how fast it runs, and which Cog HQ facility the toon is in. It only reads; it works for any Toontown Rewritten window, including ones not started here. The Cog Overlay uses the facility to name the right boss (Factory Foreman, Mint Auditor, Office Clerk, Club President).
 - **Checks that your game files are up to date** (Multi Manager). It reads the files in your Toontown Rewritten folder, works out their fingerprints and compares them with the file list Toontown Rewritten publishes for its official launcher. It only looks: if an update is needed it tells you to open the official launcher once.
-- **Starts the game for you** (Multi Manager / Multitoon Launcher) by logging in with Toontown Rewritten's official login API.
+- **Starts the game for you** (Multi Manager) by logging in with Toontown Rewritten's official login API.
 
 ### What it does *not* do
 - It does **not** read or change the game's memory, inject code into the game, or modify any game files.
@@ -42,7 +42,7 @@ Nothing else.
 ### Why it asks for administrator rights
 Windows only lets a program send keys and clicks to a game window that runs at the *same or a lower* level than itself. The Toontown Rewritten game can end up running as administrator (a game started by an administrator launcher runs as administrator), so Jellyroll's Tools asks for administrator rights once when it opens, to be able to talk to those windows. It does not install anything.
 
-### Your passwords (Multi Manager / Multitoon Launcher)
+### Your passwords (Multi Manager)
 - Passwords are stored in **Windows Credential Manager**, the same place Windows keeps your other saved passwords. They are **not** written to the program's settings file or to its log.
 - The settings file only holds your usernames, which accounts are ticked, and the path to the game.
 - Passwords are only ever sent to Toontown Rewritten's official login address. Removing an account in Account Manager also deletes its saved password.
@@ -51,10 +51,15 @@ Windows only lets a program send keys and clicks to a game window that runs at t
 
 ### What it saves on your PC
 - Settings: `%APPDATA%\JellyrollsTools\`
-- Launcher: `%APPDATA%\MultiLauncher\` (usernames, a log, which game belongs to which account)
+- Launcher: `%APPDATA%\MultiLauncher\` (usernames, which game belongs to which account)
 - Toon pictures it has downloaded, in the same Jellyroll's Tools folder.
 - The fingerprints of your game files from the last update check (`game_hashes.json`), so the next check is quick.
-- `crash.log` in the Jellyroll's Tools folder: if the program hits an unexpected error, the details are written there.
+- Log files, in `%APPDATA%\JellyrollsTools\Logs\`, one folder for each part of the program:
+  - `Program`: `crash.log` (the details if the program hits an unexpected error), `errors.log` (smaller problems it carried on from, such as a setting that couldn't be saved) and `jt_update.log` (the last update).
+  - `Multiboxer`: `align_heading.log` (KEEP ALIGNED), `facility.log` and `click_debug.log`.
+  - `Fishboxer`: `fishboxer.log` and `helper_errors.log`.
+  - `CogHealth`: `cog_overlay.log`.
+  - `MultiManager`: `launcher.log`.
 
 Delete those folders and the saved passwords (above) and nothing of the program is left behind.
 
@@ -90,4 +95,4 @@ If you're not comfortable, don't run it. Questions are welcome in the Issues tab
 4. Press **Help** in the program's top bar for every feature and hotkey.
 
 ## Problems or ideas
-Open an issue on this repository and say which Windows version you use, what you pressed, and what you expected. Screenshots help a lot. If the program closed or misbehaved, attach `%APPDATA%\JellyrollsTools\crash.log` if it exists.
+Open an issue on this repository and say which Windows version you use, what you pressed, and what you expected. Screenshots help a lot. If the program closed or misbehaved, attach `crash.log` and `errors.log` from `%APPDATA%\JellyrollsTools\` if they exist.
